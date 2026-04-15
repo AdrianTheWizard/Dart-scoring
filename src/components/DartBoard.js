@@ -1,9 +1,25 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
-const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 25];
+const numbers = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
 
-export default function DartBoard({ selectedNumber, onSelect }) {
+export default function DartBoard({ selectedNumber, onSelect, target }) {
+  const isHighlighted = (num) => {
+    if (!target) return false;
+    if (target.type === 'multi') {
+      return target.targets.some((t) => t.number === num);
+    }
+    if (target.type === 'any') {
+      return true;
+    }
+    return target.number === num;
+  };
+
+  const highlightStyle = (num) => {
+    if (!isHighlighted(num)) return null;
+    return { backgroundColor: '#166534' };
+  };
+
   return (
     <View style={styles.board}>
       {numbers.map((number) => (
@@ -12,13 +28,25 @@ export default function DartBoard({ selectedNumber, onSelect }) {
           style={[
             styles.numberButton,
             selectedNumber === number ? styles.selected : null,
-            number === 25 ? styles.bullButton : null
+            highlightStyle(number)
           ]}
           onPress={() => onSelect(number)}
         >
-          <Text style={styles.numberText}>{number === 25 ? 'Bull' : number}</Text>
+          <Text style={styles.numberText}>{number}</Text>
         </TouchableOpacity>
       ))}
+
+      <TouchableOpacity
+        onPress={() => onSelect(25)}
+        style={[
+          styles.numberButton,
+          styles.bullButton,
+          selectedNumber === 25 ? styles.selected : null,
+          highlightStyle(25)
+        ]}
+      >
+        <Text style={styles.numberText}>BULL</Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -33,7 +61,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: 'center'
   },
-  bullButton: { backgroundColor: '#334155' },
+  bullButton: { backgroundColor: '#7c2d12' },
   selected: { borderColor: '#2563eb', borderWidth: 2 },
   numberText: { color: '#ffffff', fontWeight: '700' }
 });

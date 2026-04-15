@@ -39,7 +39,11 @@ function createStandardGame(startingScore) {
 
     getCurrentTarget(game) {
       const player = game.players[game.currentPlayer];
-      return `Remaining ${player.score}`;
+      return {
+        type: 'any',
+        allowedMultipliers: [1, 2, 3],
+        label: `Score ${player.score} remaining`
+      };
     }
   };
 }

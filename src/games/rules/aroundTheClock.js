@@ -37,6 +37,10 @@ export default {
 
   getCurrentTarget(game) {
     const player = game.players[game.currentPlayer];
-    return `Target ${player.currentTarget}`;
+    return {
+      number: player.currentTarget,
+      allowedMultipliers: [1, 2, 3],
+      label: `Hit ${player.currentTarget}`
+    };
   }
 };

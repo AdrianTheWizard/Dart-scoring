@@ -54,6 +54,19 @@ export default {
     }, null);
   },
 
+  getCurrentTarget(game) {
+    const player = game.players[game.currentPlayer];
+    const openTargets = targets
+      .filter((target) => player.hits[target] < 3)
+      .map((target) => ({ number: target, allowedMultipliers: [1, 2, 3], label: `Hit ${target === 25 ? 'Bull' : target}` }));
+
+    if (openTargets.length === 0) {
+      return { type: 'any', allowedMultipliers: [1, 2, 3], label: 'All targets closed' };
+    }
+
+    return { type: 'multi', targets: openTargets, label: 'Close remaining Cut-Throat targets' };
+  },
+
   getPlayerSummary(player) {
     const closed = targets.filter((target) => player.hits[target] >= 3).join(', ') || 'None';
     return [`Score: ${player.score}`, `Closed: ${closed}`];

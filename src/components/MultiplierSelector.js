@@ -7,18 +7,25 @@ const options = [
   { label: 'Triple', value: 3 }
 ];
 
-export default function MultiplierSelector({ selected, onSelect }) {
+export default function MultiplierSelector({ selected, allowedMultipliers = [1, 2, 3], onSelect }) {
   return (
     <View style={styles.container}>
-      {options.map((option) => (
-        <TouchableOpacity
-          key={option.value}
-          style={[styles.button, selected === option.value ? styles.selected : null]}
-          onPress={() => onSelect(option.value)}
-        >
-          <Text style={styles.label}>{option.label}</Text>
-        </TouchableOpacity>
-      ))}
+      {options.map((option) => {
+        const enabled = allowedMultipliers.includes(option.value);
+        return (
+          <TouchableOpacity
+            key={option.value}
+            style={[
+              styles.button,
+              selected === option.value ? styles.selected : null,
+              !enabled ? styles.disabled : null
+            ]}
+            onPress={() => enabled && onSelect(option.value)}
+          >
+            <Text style={[styles.label, !enabled ? styles.disabledLabel : null]}>{option.label}</Text>
+          </TouchableOpacity>
+        );
+      })}
     </View>
   );
 }
@@ -34,5 +41,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   selected: { backgroundColor: '#2563eb' },
-  label: { color: '#ffffff', fontWeight: '700' }
+  disabled: { backgroundColor: '#334155' },
+  label: { color: '#ffffff', fontWeight: '700' },
+  disabledLabel: { color: '#94a3b8' }
 });

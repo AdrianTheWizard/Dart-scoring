@@ -65,7 +65,11 @@ export default {
 
   getCurrentTarget(game) {
     const target = numbers[game.currentNumberIndex];
-    return `Shanghai target: ${target}`;
+    return {
+      number: target,
+      allowedMultipliers: [1, 2, 3],
+      label: `Shanghai target: ${target}`
+    };
   },
 
   getRoundLabel(game) {

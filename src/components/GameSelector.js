@@ -15,11 +15,15 @@ const labels = {
 };
 
 export default function GameSelector({ mode, game, onSelect }) {
+  const gameName = game && typeof game.name === 'string' ? game.name : null;
+  const title = labels[mode] ?? gameName ?? 'Unknown Game';
+  const subtitle = gameName ?? 'Select this mode';
+
   return (
     <TouchableOpacity style={styles.button} onPress={onSelect}>
       <View>
-        <Text style={styles.title}>{labels[mode] || game.name}</Text>
-        <Text style={styles.subtitle}>{game.name}</Text>
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.subtitle}>{subtitle}</Text>
       </View>
     </TouchableOpacity>
   );

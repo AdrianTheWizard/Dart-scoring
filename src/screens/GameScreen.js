@@ -19,6 +19,12 @@ export default function GameScreen({ navigation, route, gameConfig }) {
     }
   }, [gameState, game]);
 
+  useEffect(() => {
+    if (target?.allowedMultipliers && !target.allowedMultipliers.includes(selectedMultiplier)) {
+      setSelectedMultiplier(target.allowedMultipliers[0] || 1);
+    }
+  }, [target, selectedMultiplier]);
+
   function onThrow() {
     if (!gameState) return;
     const next = game.applyThrow(gameState, { number: selectedNumber, multiplier: selectedMultiplier });
@@ -26,7 +32,7 @@ export default function GameScreen({ navigation, route, gameConfig }) {
   }
 
   const currentPlayer = gameState?.players?.[gameState.currentPlayer]?.name || 'Player';
-  const currentTarget = game.getCurrentTarget ? game.getCurrentTarget(gameState) : null;
+  const target = game.getCurrentTarget ? game.getCurrentTarget(gameState) : null;
   const currentRoundLabel = game.getRoundLabel ? game.getRoundLabel(gameState) : null;
 
   return (
@@ -35,12 +41,12 @@ export default function GameScreen({ navigation, route, gameConfig }) {
         <Text style={styles.modeTitle}>{game.name}</Text>
         {currentRoundLabel ? <Text style={styles.subtext}>{currentRoundLabel}</Text> : null}
         <Text style={styles.playerLabel}>Current player: {currentPlayer}</Text>
-        {currentTarget ? <Text style={styles.subtext}>Target: {currentTarget}</Text> : null}
+        {target ? <Text style={styles.subtext}>{target.type === 'multi' ? 'Multiple Targets' : target.label}</Text> : null}
         <ScoreBoard game={game} gameState={gameState} />
         <View style={styles.throwControls}>
           <Text style={styles.sectionTitle}>Select throw</Text>
-          <DartBoard selectedNumber={selectedNumber} onSelect={setSelectedNumber} />
-          <MultiplierSelector selected={selectedMultiplier} onSelect={setSelectedMultiplier} />
+          <DartBoard selectedNumber={selectedNumber} onSelect={setSelectedNumber} target={target} />
+          <MultiplierSelector selected={selectedMultiplier} allowedMultipliers={target?.allowedMultipliers} onSelect={setSelectedMultiplier} />
           <TouchableOpacity style={styles.throwButton} onPress={onThrow}>
             <Text style={styles.throwButtonText}>Throw {calculateScore(selectedNumber, selectedMultiplier)} pts</Text>
           </TouchableOpacity>

@@ -22,14 +22,17 @@ export default function HomeScreen({ navigation }) {
       <Text style={styles.title}>Dart Scoreboard Pro</Text>
       <Text style={styles.subtitle}>Choose a game mode to begin</Text>
       <View style={styles.selectorWrapper}>
-        {gameModes.map((mode) => (
-          <GameSelector
-            key={mode}
-            mode={mode}
-            game={GameFactory.getGame(mode)}
-            onSelect={() => navigation.navigate('Setup', { mode })}
-          />
-        ))}
+        {gameModes.map((mode) => {
+          const game = GameFactory.getGame(mode) || { name: mode };
+          return (
+            <GameSelector
+              key={mode}
+              mode={mode}
+              game={game}
+              onSelect={() => navigation.navigate('Setup', { mode })}
+            />
+          );
+        })}
       </View>
       <TouchableOpacity style={styles.footerButton} onPress={() => navigation.navigate('Setup', { mode: 'aroundClock' })}>
         <Text style={styles.footerText}>Quick start Around The Clock</Text>
